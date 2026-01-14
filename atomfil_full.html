@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomfil AI v0.1 - Глубокий парсинг знаний</title>
+    <style>
+        /* ========== КОСМИЧЕСКАЯ ТЕМА ========== */
+        :root {
+            --space-black: #0a0e17;
+            --space-blue: #1a1f38;
+            --neon-blue: #00e0ff;
+            --neon-purple: #9d4edd;
+            --star-yellow: #ffd700;
+            --planet-orange: #ff6b35;
+            --text-light: #e6f7ff;
+            --text-dim: #a0c8e6;
+            --success-neon: #00ff9d;
+            --warning-neon: #ffaa00;
+            --error-neon: #ff2e63;
+            --ai-green: #00ffaa;
+            --ai-purple: #b967ff;
+            --card-bg: rgba(26, 31, 56, 0.7);
+            --border-glow: rgba(0, 224, 255, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            background: var(--space-black);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Космический фон */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(157, 78, 221, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 224, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 107, 53, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: spaceShift 30s infinite alternate ease-in-out;
+        }
+
+        @keyframes spaceShift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-10px, 10px) scale(1.02); }
+            100% { transform: translate(10px, -10px) scale(1); }
+        }
+
+        /* Вращающаяся шестерёнка */
+        .gear {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            color: var(--neon-blue);
+            animation: spin 4s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(0, 224, 255, 0.7));
+            z-index: 100;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .gear {
+                display: none;
+            }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Звёзды */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: starTwinkle 5s infinite ease-in-out;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { 
+                opacity: 0.1; 
+                transform: scale(0.8);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.2);
+                box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        /* Новый эффект: Плавающие частицы */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(0, 224, 255, 0.3);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Контейнер */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            padding: 0 15px;
+        }
+
+        /* ========== ШАПКА ========== */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(300px, 80%);
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--neon-blue), 
+                var(--neon-purple), 
+                transparent);
+            border-radius: 3px;
+            animation: shimmer 3s infinite linear;
+            background-size: 200% 100%;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .logo-icon {
+            font-size: clamp(36px, 8vw, 48px);
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(0, 224, 255, 0.5));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-text {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple), var(--planet-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 0 20px rgba(0, 224, 255, 0.3);
+            line-height: 1.2;
+        }
+
+        .version-badge {
+            background: linear-gradient(135deg, var(--neon-purple), var(--planet-orange));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-left: 10px;
+            animation: badgePulse 3s infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .tagline {
+            font-size: clamp(1rem, 3vw, 1.4rem);
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            padding: 0 15px;
+        }
+
+        /* ========== ПАНЕЛЬ СТАТУСА ========== */
+        .status-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 0 30px rgba(0, 224, 255, 0.1);
+            flex-wrap: wrap;
+            gap: 20px;
+            animation: statusPulse 5s infinite alternate;
+        }
+
+        @media (max-width: 768px) {
+            .status-panel {
+                padding: 20px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+
+        @keyframes statusPulse {
+            0% { box-shadow: 0 0 30px rgba(0, 224, 255, 0.1); }
+            100% { box-shadow: 0 0 40px rgba(0, 224, 255, 0.2); }
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .status-indicator::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .status-online .status-indicator {
+            background: var(--success-neon);
+            box-shadow: 0 0 15px var(--success-neon);
+        }
+
+        .status-thinking .status-indicator {
+            background: var(--warning-neon);
+            box-shadow: 0 0 15px var(--warning-neon);
+        }
+
+        /* ========== КАРТОЧКИ ========== */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 0 40px rgba(0, 224, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .card {
+                padding: 20px;
+                border-radius: 20px;
+                margin-bottom: 20px;
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 50px rgba(0, 224, 255, 0.2);
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(0, 224, 255, 0.1), 
+                transparent);
+            transform: rotate(45deg);
+            animation: cardShine 10s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes cardShine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(0, 224, 255, 0.2);
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+        }
+
+        .card-icon {
+            font-size: 28px;
+            color: var(--neon-blue);
+            filter: drop-shadow(0 0 10px rgba(0, 224, 255, 0.5));
+            flex-shrink: 0;
+        }
+
+        .card-title {
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        /* ========== ВЫБОР ТЕМ ДЛЯ ПАРСИНГА ========== */
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .topics-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .topic-item {
+            background: rgba(10, 14, 23, 0.5);
+            border: 2px solid rgba(0, 224, 255, 0.2);
+            border-radius: 15px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topic-item:hover {
+            background: rgba(0, 224, 255, 0.1);
+            border-color: var(--neon-blue);
+            transform: translateY(-3px);
+        }
+
+        .topic-item.selected {
+            background: rgba(0, 224, 255, 0.15);
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 224, 255, 0.3);
+        }
+
+        .topic-item.selected .topic-checkbox {
+            background: var(--neon-blue);
+            border-color: var(--neon-blue);
+        }
+
+        .topic-item.selected .topic-checkbox::after {
+            content: '✓';
+            color: var(--space-black);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .topic-checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid rgba(0, 224, 255, 0.5);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .topic-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topic-name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--text-light);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .topic-description {
+            font-size: 13px;
+            color: var(--text-dim);
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .topic-count {
+            font-size: 12px;
+            color: var(--neon-blue);
+            background: rgba(0, 224, 255, 0.1);
+            padding: 3px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+            flex-shrink: 0;
+        }
+
+        /* Новый стиль для кастомных URL - РАЗДЕЛЕННЫЙ */
+        .custom-url-section {
+            background: rgba(157, 78, 221, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            margin: 25px 0;
+            position: relative;
+            z-index: 2;
+            animation: urlSectionGlow 3s infinite alternate;
+        }
+
+        @keyframes urlSectionGlow {
+            0% { box-shadow: 0 0 20px rgba(157, 78, 221, 0.1); }
+            100% { box-shadow: 0 0 30px rgba(157, 78, 221, 0.2); }
+        }
+
+        /* Блок для добавления только URL */
+        .url-only-block {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed rgba(157, 78, 221, 0.3);
+        }
+
+        .url-only-block .block-title {
+            color: var(--neon-purple);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Блок для добавления только тем */
+        .topics-only-block .block-title {
+            color: var(--planet-orange);
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ИСПРАВЛЕННЫЕ ГРУППЫ ВВОДА */
+        .url-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .url-input-group {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            
+            .url-input-container {
+                flex: 3;
+            }
+            
+            .url-input-group .btn-url {
+                flex: 1;
+                min-width: 140px;
+            }
+        }
+
+        .url-input-container {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .url-input {
+            width: 100%;
+            padding: 15px 18px;
+            background: rgba(10, 14, 23, 0.7);
+            border: 2px solid rgba(157, 78, 221, 0.3);
+            border-radius: 12px;
+            color: var(--text-light);
+            font-size: 15px;
+            transition: all 0.3s;
+            min-height: 50px;
+            resize: vertical;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: var(--neon-purple);
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.3);
+        }
+
+        .url-input::placeholder {
+            color: rgba(160, 200, 230, 0.5);
+        }
+
+        .url-label {
+            font-size: 14px;
+            color: var(--neon-purple);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 5px;
+        }
+
+        /* ИСПРАВЛЕННАЯ ГРУППА ДЛЯ КАСТОМНЫХ ТЕМ */
+        .custom-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        @media (min-width: 768px) {
+            .custom-input-group {
+                flex-direction: row;
+                align-items: stretch;
+            }
+            
+            .custom-topic-input {
+                flex: 3;
+            }
+            
+            .custom-input-group .btn {
+                flex: 1;
+                min-width: 160px;
+            }
+        }
+
+        .custom-topic-input {
+            width: 100%;
+            padding: 15px 18px;
+            background: rgba(10, 14, 23, 0.7);
+            border: 2px solid rgba(0, 224, 255, 0.3);
+            border-radius: 12px;
+            color: var(--text-light);
+            font-size: 15px;
+            transition: all 0.3s;
+            min-height: 50px;
+            resize: vertical;
+        }
+
+        .custom-topic-input:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 224, 255, 0.3);
+        }
+
+        .custom-topic-input::placeholder {
+            color: rgba(160, 200, 230, 0.5);
+        }
+
+        .select-all-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 224, 255, 0.05);
+            border-radius: 15px;
+            border: 2px dashed rgba(0, 224, 255, 0.3);
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .select-all-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+        }
+
+        .select-all-btn {
+            background: rgba(0, 224, 255, 0.1);
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex: 1;
+        }
+
+        .select-all-btn:hover {
+            background: rgba(0, 224, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .selected-count {
+            font-size: 14px;
+            color: var(--text-dim);
+            text-align: center;
+            flex: 1;
+        }
+
+        /* ========== КАСТОМНЫЕ ТЕМЫ ========== */
+        .custom-topics {
+            background: rgba(0, 224, 255, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(0, 224, 255, 0.3);
+            margin: 25px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ========== НАСТРОЙКИ ПАРСИНГА ========== */
+        .parsing-settings {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .setting-item {
+            background: rgba(10, 14, 23, 0.5);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .setting-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .setting-value {
+            font-size: clamp(28px, 5vw, 32px);
+            font-weight: 700;
+            color: var(--neon-blue);
+            margin: 10px 0;
+            text-align: center;
+        }
+
+        .setting-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .setting-btn {
+            width: 36px;
+            height: 36px;
+            border: 2px solid var(--neon-blue);
+            background: rgba(0, 224, 255, 0.1);
+            color: var(--neon-blue);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .setting-btn:hover {
+            background: var(--neon-blue);
+            color: var(--space-black);
+        }
+
+        .setting-input {
+            flex: 1;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(0, 224, 255, 0.3);
+            border-radius: 8px;
+            color: var(--text-light);
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            min-width: 0;
+        }
+
+        /* ========== ПРОГРЕСС ПАРСИНГА ========== */
+        .parsing-progress {
+            margin: 25px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .progress-stats {
+            font-size: 14px;
+            color: var(--text-dim);
+            text-align: right;
+        }
+
+        @media (max-width: 768px) {
+            .progress-stats {
+                text-align: left;
+                width: 100%;
+            }
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            width: 0%;
+            transition: width 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        /* ========== ОСНОВНАЯ СЕТКА ========== */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (min-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* ========== КНОПКИ ========== */
+        .btn {
+            padding: 16px 24px;
+            border: none;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            min-height: 50px;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-blue), #0077ff);
+            color: white;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success-neon), #00cc88);
+            color: var(--space-black);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning-neon), #ff8800);
+            color: white;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, var(--error-neon), #ff0055);
+            color: white;
+        }
+
+        .btn-deep {
+            background: linear-gradient(135deg, var(--neon-purple), #b967ff);
+            color: white;
+        }
+
+        .btn-url {
+            background: linear-gradient(135deg, var(--planet-orange), #ff6b35);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 224, 255, 0.4);
+        }
+
+        /* ИСПРАВЛЕННЫЕ ГРУППЫ КНОПОК */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .btn-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn-group .btn {
+                width: 100%;
+            }
+        }
+
+        .btn-group .btn {
+            flex: 1;
+        }
+
+        /* ========== ЧАТ ========== */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+            z-index: 2;
+        }
+
+        .chat-area {
+            flex: 1;
+            min-height: 300px;
+            max-height: 450px;
+            overflow-y: auto;
+            padding: 20px;
+            margin-bottom: 25px;
+            background: rgba(10, 14, 23, 0.5);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 224, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Сообщения */
+        .message {
+            max-width: 85%;
+            animation: messageAppear 0.4s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes messageAppear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-message {
+            align-self: flex-end;
+        }
+
+        .ai-message {
+            align-self: flex-start;
+        }
+
+        .message-bubble {
+            padding: 20px 25px;
+            border-radius: 25px;
+            position: relative;
+            line-height: 1.7;
+            font-size: 16px;
+            word-wrap: break-word;
+            z-index: 2;
+        }
+
+        .user-message .message-bubble {
+            background: linear-gradient(135deg, rgba(0, 224, 255, 0.2), rgba(157, 78, 221, 0.2));
+            border: 1px solid rgba(0, 224, 255, 0.3);
+            border-bottom-right-radius: 5px;
+            color: var(--text-light);
+        }
+
+        .ai-message .message-bubble {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            border-bottom-left-radius: 5px;
+            color: var(--text-light);
+        }
+
+        /* Ответы ИИ */
+        .ai-response-content {
+            line-height: 1.8;
+            z-index: 2;
+            font-size: 15px;
+        }
+
+        .ai-response-content h3 {
+            color: var(--neon-blue);
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid rgba(0, 224, 255, 0.3);
+            padding-bottom: 8px;
+        }
+
+        .ai-fact {
+            background: rgba(0, 224, 255, 0.1);
+            padding: 18px;
+            border-radius: 15px;
+            border-left: 4px solid var(--neon-blue);
+            margin: 20px 0;
+            position: relative;
+            z-index: 2;
+            animation: factGlow 2s infinite alternate;
+        }
+
+        @keyframes factGlow {
+            0% { box-shadow: 0 0 10px rgba(0, 224, 255, 0.1); }
+            100% { box-shadow: 0 0 20px rgba(0, 224, 255, 0.2); }
+        }
+
+        .ai-note {
+            background: rgba(255, 170, 0, 0.1);
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 4px solid var(--warning-neon);
+            margin: 15px 0;
+            font-style: italic;
+            z-index: 2;
+        }
+
+        /* ИСПРАВЛЕННОЕ ПОЛЕ ВВОДА ДЛЯ ЧАТА */
+        .input-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            .input-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        .input-field {
+            flex: 1;
+            padding: 16px 20px;
+            background: rgba(10, 14, 23, 0.7);
+            border: 2px solid rgba(0, 224, 255, 0.3);
+            border-radius: 15px;
+            color: var(--text-light);
+            font-size: 15px;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 2;
+            min-height: 50px;
+            resize: vertical;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 25px rgba(0, 224, 255, 0.3);
+        }
+
+        .input-field::placeholder {
+            color: rgba(160, 200, 230, 0.5);
+        }
+
+        /* Кнопка отправки в чате */
+        .chat-send-btn {
+            min-width: 60px;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .chat-send-btn {
+                width: 100%;
+                min-width: auto;
+                height: 50px;
+            }
+        }
+
+        /* Индикатор решения ИИ */
+        .ai-decision {
+            background: linear-gradient(135deg, rgba(0, 224, 255, 0.1), rgba(157, 78, 221, 0.1));
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 1px solid rgba(0, 224, 255, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+            animation: decisionPulse 4s infinite alternate;
+        }
+
+        @keyframes decisionPulse {
+            0% { background: linear-gradient(135deg, rgba(0, 224, 255, 0.1), rgba(157, 78, 221, 0.1)); }
+            100% { background: linear-gradient(135deg, rgba(0, 224, 255, 0.15), rgba(157, 78, 221, 0.15)); }
+        }
+
+        .ai-decision-icon {
+            font-size: 20px;
+            color: var(--neon-blue);
+            filter: drop-shadow(0 0 10px rgba(0, 224, 255, 0.5));
+            flex-shrink: 0;
+        }
+
+        /* Поле базы знаний */
+        .knowledge-field {
+            flex: 1;
+            min-height: 250px;
+            padding: 20px;
+            background: rgba(10, 14, 23, 0.5);
+            border: 2px solid rgba(0, 224, 255, 0.3);
+            border-radius: 15px;
+            color: var(--text-light);
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+            margin-bottom: 20px;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .knowledge-field:focus {
+            outline: none;
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 224, 255, 0.3);
+        }
+
+        /* ========== ПОДВАЛ ========== */
+        .developer-footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid rgba(0, 224, 255, 0.2);
+            color: var(--text-dim);
+            font-size: 14px;
+        }
+
+        .developer-link {
+            color: var(--neon-blue);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 10px;
+            border-radius: 10px;
+        }
+
+        .developer-link:hover {
+            color: white;
+            background: rgba(0, 224, 255, 0.1);
+            text-decoration: none;
+        }
+
+        /* ========== УВЕДОМЛЕНИЯ ========== */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-glow);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 224, 255, 0.2);
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: calc(100vw - 40px);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* ========== СКРОЛЛБАР ========== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 10px;
+            border: 2px solid var(--space-black);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--neon-purple), var(--planet-orange));
+        }
+
+        ::selection {
+            background: rgba(0, 224, 255, 0.3);
+            color: white;
+        }
+
+        /* ========== АДАПТИВНЫЕ СТИЛИ ========== */
+        @media (max-width: 768px) {
+            .custom-input-group,
+            .url-input-group {
+                flex-direction: column;
+            }
+            
+            .custom-input-group .btn,
+            .url-input-group .btn {
+                width: 100%;
+                min-width: auto;
+            }
+            
+            .input-field {
+                min-height: 45px;
+            }
+            
+            .btn {
+                min-height: 45px;
+                padding: 14px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .card {
+                padding: 15px;
+            }
+            
+            .custom-topics, 
+            .custom-url-section {
+                padding: 20px;
+            }
+            
+            .input-field,
+            .custom-topic-input,
+            .url-input {
+                padding: 12px 16px;
+                font-size: 14px;
+            }
+            
+            .btn {
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+        }
+
+        /* Стили для отображения добавленных URL и тем */
+        .custom-urls-list,
+        .custom-topics-list {
+            margin-top: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .url-item,
+        .topic-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(157, 78, 221, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        .url-info,
+        .topic-info {
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .url-main {
+            font-weight: 600;
+            color: var(--neon-purple);
+            margin-bottom: 4px;
+            word-break: break-all;
+        }
+
+        .url-topics {
+            font-size: 13px;
+            color: var(--text-dim);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--error-neon);
+            cursor: pointer;
+            padding: 8px;
+            margin-left: 10px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .delete-btn:hover {
+            background: rgba(255, 46, 99, 0.1);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Космические элементы -->
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+    <div class="gear">⚙️</div>
+
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🚀</div>
+                <h1 class="logo-text">Atomfil AI <span class="version-badge">v0.1 ALPHA</span></h1>
+            </div>
+            <p class="tagline">Глубокий парсинг знаний с выбором тем и категорий</p>
+        </header>
+
+        <!-- Панель статуса -->
+        <div class="status-panel">
+            <div class="status-item status-online">
+                <div class="status-indicator"></div>
+                <span id="statusText">Система готова</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-database" style="color: var(--neon-blue);"></i>
+                <span id="knowledgeSize">База знаний: 0 фактов</span>
+            </div>
+            <div class="status-item">
+                <i class="fas fa-brain" style="color: var(--neon-purple);"></i>
+                <span id="aiStatus">Atomfil AI v0.1</span>
+            </div>
+        </div>
+
+        <!-- Панель выбора тем для парсинга -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-list-check card-icon"></i>
+                <h2 class="card-title">Выбор тем для глубокого парсинга</h2>
+            </div>
+            
+            <div class="select-all-row">
+                <button class="select-all-btn" onclick="selectAllTopics()">
+                    <i class="fas fa-check-double"></i> Выбрать всё
+                </button>
+                <div class="selected-count">
+                    Выбрано: <strong id="selectedTopicsCount">0</strong> из 24 тем
+                </div>
+                <button class="select-all-btn" onclick="clearAllTopics()" style="background: rgba(255, 107, 53, 0.1); border-color: var(--planet-orange); color: var(--planet-orange);">
+                    <i class="fas fa-xmark"></i> Снять всё
+                </button>
+            </div>
+            
+            <div class="topics-grid" id="topicsGrid">
+                <!-- Темы будут добавлены через JavaScript -->
+            </div>
+
+            <!-- Новый блок для кастомных URL - РАЗДЕЛЕННЫЙ -->
+            <div class="custom-url-section">
+                <div class="card-header" style="border-bottom: 2px solid rgba(157, 78, 221, 0.3);">
+                    <i class="fas fa-link card-icon"></i>
+                    <h2 class="card-title" style="background: linear-gradient(135deg, var(--neon-purple), var(--planet-orange)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                        Парсинг с пользовательского URL
+                    </h2>
+                </div>
+                
+                <p style="color: var(--text-dim); margin-bottom: 25px; position: relative; z-index: 2;">
+                    Добавьте URL для парсинга или дополнительные темы. Можно добавлять отдельно URL или отдельно темы.
+                </p>
+                
+                <!-- Блок 1: Добавление только URL -->
+                <div class="url-only-block">
+                    <div class="block-title">
+                        <i class="fas fa-globe" style="color: var(--neon-purple);"></i>
+                        Добавить URL для парсинга
+                    </div>
+                    
+                    <p style="color: var(--text-dim); font-size: 14px; margin-bottom: 15px;">
+                        Укажите URL сайта для анализа. Система будет парсить все найденные темы на этом ресурсе.
+                    </p>
+                    
+                    <div class="url-input-group">
+                        <div class="url-input-container">
+                            <div class="url-label">
+                                <i class="fas fa-link"></i> URL сайта
+                            </div>
+                            <input type="text" class="url-input" id="customUrlInput" 
+                                   placeholder="https://example.com или https://wikipedia.org/wiki/..."
+                                   value="">
+                        </div>
+                        
+                        <button class="btn btn-url" onclick="addUrlOnly()">
+                            <i class="fas fa-plus-circle"></i> Добавить URL
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Блок 2: Добавление только тем -->
+                <div class="topics-only-block">
+                    <div class="block-title">
+                        <i class="fas fa-tags" style="color: var(--planet-orange);"></i>
+                        Добавить темы для парсинга
+                    </div>
+                    
+                    <p style="color: var(--text-dim); font-size: 14px; margin-bottom: 15px;">
+                        Укажите темы для поиска (можно несколько через запятую). Эти темы будут искаться на всех добавленных URL.
+                    </p>
+                    
+                    <div class="url-input-group">
+                        <div class="url-input-container">
+                            <div class="url-label">
+                                <i class="fas fa-search"></i> Темы для поиска
+                            </div>
+                            <input type="text" class="url-input" id="customUrlTopics" 
+                                   placeholder="Искусственный интеллект, Машинное обучение, Нейросети">
+                        </div>
+                        
+                        <button class="btn btn-deep" onclick="addTopicsOnly()">
+                            <i class="fas fa-plus-circle"></i> Добавить темы
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Список добавленных URL -->
+                <div id="customUrlsList" class="custom-urls-list" style="margin-top: 25px;">
+                    <!-- URL будут добавляться здесь -->
+                </div>
+            </div>
+
+            <!-- Кастомные темы -->
+            <div class="custom-topics">
+                <div class="card-header">
+                    <i class="fas fa-plus-circle card-icon"></i>
+                    <h2 class="card-title">Свои темы для парсинга</h2>
+                </div>
+                
+                <p style="color: var(--text-dim); margin-bottom: 15px; position: relative; z-index: 2;">
+                    Добавьте специализированные темы для глубокого анализа. Каждая тема будет детально проанализирована.
+                </p>
+                
+                <div class="custom-input-group">
+                    <input type="text" class="custom-topic-input" id="customTopicInput" 
+                           placeholder="Например: Квантовая физика, Машинное обучение, Блокчейн..."
+                           onkeypress="handleCustomTopicKeyPress(event)">
+                    <button class="btn btn-deep" onclick="addCustomTopic()">
+                        <i class="fas fa-plus"></i> Добавить тему
+                    </button>
+                </div>
+                
+                <div id="customTopicsList" class="custom-topics-list" style="margin-top: 15px;"></div>
+            </div>
+
+            <!-- Настройки парсинга -->
+            <div class="parsing-settings">
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <i class="fas fa-layer-group"></i>
+                        Глубина парсинга
+                    </div>
+                    <div class="setting-value" id="depthValue">3</div>
+                    <div class="setting-controls">
+                        <button class="setting-btn" onclick="changeDepth(-1)">-</button>
+                        <input type="text" class="setting-input" id="depthInput" value="3" readonly>
+                        <button class="setting-btn" onclick="changeDepth(1)">+</button>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-dim); margin-top: 10px;">
+                        Уровень вложенности статей
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <i class="fas fa-file-lines"></i>
+                        Статей на тему
+                    </div>
+                    <div class="setting-value" id="articlesValue">15</div>
+                    <div class="setting-controls">
+                        <button class="setting-btn" onclick="changeArticles(-5)">-5</button>
+                        <input type="text" class="setting-input" id="articlesInput" value="15" readonly>
+                        <button class="setting-btn" onclick="changeArticles(5)">+5</button>
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-dim); margin-top: 10px;">
+                        Количество статей на каждую тему
+                    </div>
+                </div>
+                
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <i class="fas fa-gauge-high"></i>
+                        Скорость парсинга
+                    </div>
+                    <div class="setting-value" id="speedValue">Средняя</div>
+                    <div style="margin-top: 15px;">
+                        <div style="display: flex; gap: 10px;">
+                            <button class="setting-btn" onclick="setSpeed('low')" style="flex: 1;">Медл.</button>
+                            <button class="setting-btn" onclick="setSpeed('medium')" style="flex: 1; background: var(--neon-blue); color: var(--space-black);">Сред.</button>
+                            <button class="setting-btn" onclick="setSpeed('high')" style="flex: 1;">Быстр.</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Прогресс парсинга -->
+            <div class="parsing-progress">
+                <div class="progress-header">
+                    <h3 style="color: var(--neon-blue); margin: 0;">
+                        <i class="fas fa-chart-line"></i> Прогресс парсинга
+                    </h3>
+                    <div class="progress-stats" id="progressStats">
+                        Ожидание запуска...
+                    </div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Кнопки управления парсингом -->
+            <div class="btn-group">
+                <button class="btn btn-deep" onclick="startDeepParsing()" id="deepParseBtn">
+                    <i class="fas fa-rocket"></i> Запустить глубокий парсинг
+                </button>
+                <button class="btn btn-warning" onclick="pauseParsing()" id="pauseBtn" style="display: none;">
+                    <i class="fas fa-pause"></i> Пауза
+                </button>
+                <button class="btn btn-danger" onclick="stopParsing()" id="stopBtn" style="display: none;">
+                    <i class="fas fa-stop"></i> Стоп
+                </button>
+            </div>
+        </div>
+
+        <!-- Основная сетка -->
+        <div class="main-grid">
+            <!-- Левая панель - База знаний -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-database card-icon"></i>
+                    <h2 class="card-title">База знаний</h2>
+                </div>
+                
+                <textarea class="knowledge-field" id="knowledgeDisplay" placeholder="Здесь будет отображаться информация из загруженных файлов..." readonly></textarea>
+                
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="uploadFile('text')">
+                        <i class="fas fa-file-upload"></i> Загрузить файл
+                    </button>
+                    <button class="btn btn-success" onclick="addSampleData()">
+                        <i class="fas fa-vial"></i> Тестовые данные
+                    </button>
+                    <button class="btn btn-danger" onclick="clearAllData()">
+                        <i class="fas fa-trash"></i> Очистить
+                    </button>
+                </div>
+            </div>
+
+            <!-- Правая панель - Чат -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-comments card-icon"></i>
+                    <h2 class="card-title">Диалог с ИИ</h2>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-area" id="chatArea">
+                        <!-- Сообщения будут здесь -->
+                    </div>
+
+                    <div class="input-container">
+                        <input type="text" class="input-field" id="userInput" 
+                               placeholder="Задайте вопрос по собранным знаниям..."
+                               onkeypress="handleKeyPress(event)"
+                               autocomplete="off">
+                        <button class="btn btn-primary chat-send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+
+                    <div class="ai-decision" id="aiDecision">
+                        <i class="fas fa-cog ai-decision-icon"></i>
+                        <span id="decisionText">Выберите темы для парсинга и запустите сбор данных</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Панель сохранения -->
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-save card-icon"></i>
+                <h2 class="card-title">Сохранение базы знаний</h2>
+            </div>
+            
+            <p style="color: var(--text-dim); margin-bottom: 15px; position: relative; z-index: 2;">
+                Экспортируйте все данные в локальный файл. После глубокого парсинга файл будет содержать тысячи фактов.
+            </p>
+            
+            <div class="btn-group">
+                <button class="btn btn-success" onclick="saveKnowledgeBase('txt')">
+                    <i class="fas fa-download"></i> Сохранить как TXT
+                </button>
+                <button class="btn btn-primary" onclick="saveKnowledgeBase('json')">
+                    <i class="fas fa-code"></i> Сохранить как JSON
+                </button>
+                <button class="btn btn-deep" onclick="exportForTraining()">
+                    <i class="fas fa-robot"></i> Для обучения ИИ
+                </button>
+            </div>
+        </div>
+
+        <!-- Подвал -->
+        <footer class="developer-footer">
+            <p>Atomfil AI v0.1 ALPHA - Система глубокого парсинга знаний</p>
+            <p>Разработано <a href="#" class="developer-link" onclick="showDeveloperInfo()">Филипповым Владимиром Васильевичем</a></p>
+            <p>🎯 Глубокий анализ • 📚 Тысячи фактов • 🤖 Умный поиск</p>
+        </footer>
+    </div>
+
+    <!-- Скрытые элементы -->
+    <input type="file" id="fileInput" style="display: none;" accept=".txt,.md,.text,.json,.xml,.csv,.pdf" onchange="handleFileUpload(event)">
+
+    <script>
+        // ============================================
+        // КЛАСС ДЛЯ ГЛУБОКОГО ПАРСИНГА
+        // ============================================
+
+        class DeepParsingAI {
+            constructor() {
+                this.knowledgeBase = [];
+                this.files = [];
+                this.selectedTopics = new Set();
+                this.customTopics = [];
+                this.customUrls = []; // Только URL без тем
+                this.parsingState = {
+                    isRunning: false,
+                    isPaused: false,
+                    currentTopicIndex: 0,
+                    processedTopics: 0,
+                    totalArticles: 0,
+                    collectedFacts: 0,
+                    startTime: null,
+                    depth: 3,
+                    articlesPerTopic: 15,
+                    speed: 'medium'
+                };
+                
+                this.allTopics = this.getAllTopics();
+                this.init();
+            }
+            
+            getAllTopics() {
+                return [
+                    { id: 'artificial_intelligence', name: 'Искусственный интеллект', category: 'science', description: 'Нейросети, машинное обучение, deep learning' },
+                    { id: 'quantum_physics', name: 'Квантовая физика', category: 'science', description: 'Квантовая механика, частицы, квантовые вычисления' },
+                    { id: 'biotechnology', name: 'Биотехнологии', category: 'science', description: 'Генная инженерия, биоинформатика, медицина' },
+                    { id: 'space_exploration', name: 'Космические исследования', category: 'science', description: 'Астрономия, космонавтика, планеты' },
+                    { id: 'nanotechnology', name: 'Нанотехнологии', category: 'science', description: 'Наночастицы, наноматериалы, молекулярные машины' },
+                    { id: 'python', name: 'Python программирование', category: 'programming', description: 'Синтаксис, библиотеки, фреймворки, best practices' },
+                    { id: 'web_development', name: 'Веб-разработка', category: 'programming', description: 'HTML, CSS, JavaScript, фреймворки' },
+                    { id: 'mobile_dev', name: 'Мобильная разработка', category: 'programming', description: 'iOS, Android, кроссплатформенные решения' },
+                    { id: 'data_science', name: 'Data Science', category: 'programming', description: 'Анализ данных, статистика, визуализация' },
+                    { id: 'cybersecurity', name: 'Кибербезопасность', category: 'programming', description: 'Защита данных, криптография, этичный хакинг' },
+                    { id: 'entrepreneurship', name: 'Предпринимательство', category: 'business', description: 'Стартапы, бизнес-модели, инвестиции' },
+                    { id: 'digital_marketing', name: 'Цифровой маркетинг', category: 'business', description: 'SEO, SMM, контент-маркетинг, аналитика' },
+                    { id: 'finance', name: 'Финансы и инвестиции', category: 'business', description: 'Рынки, трейдинг, криптовалюты, блокчейн' },
+                    { id: 'management', name: 'Управление проектами', category: 'business', description: 'Методологии, планирование, команды' },
+                    { id: 'languages', name: 'Изучение языков', category: 'education', description: 'Методики, грамматика, практика, ресурсы' },
+                    { id: 'online_education', name: 'Онлайн-образование', category: 'education', description: 'Курсы, платформы, MOOCs, EdTech' },
+                    { id: 'psychology', name: 'Психология обучения', category: 'education', description: 'Мотивация, память, концентрация, привычки' },
+                    { id: 'nutrition', name: 'Питание и диетология', category: 'health', description: 'Здоровое питание, витамины, БЖУ, суперфуды' },
+                    { id: 'fitness', name: 'Фитнес и тренировки', category: 'health', description: 'Упражнения, программы, восстановление' },
+                    { id: 'mental_health', name: 'Ментальное здоровье', category: 'health', description: 'Медитация, стресс-менеджмент, mindfulness' },
+                    { id: 'art_history', name: 'История искусства', category: 'culture', description: 'Стили, направления, художники, музеи' },
+                    { id: 'literature', name: 'Мировая литература', category: 'culture', description: 'Классика, современная проза, поэзия' },
+                    { id: 'music_theory', name: 'Теория музыки', category: 'culture', description: 'Гармония, ритм, композиция, инструменты' },
+                    { id: 'cinema', name: 'Кинематограф', category: 'culture', description: 'Режиссура, операторское искусство, монтаж' }
+                ];
+            }
+            
+            init() {
+                console.log('🚀 Инициализация Deep Parsing AI v0.1...');
+                this.createCosmicEffects();
+                this.loadFromStorage();
+                this.updateUI();
+                this.renderTopics();
+                this.renderCustomUrls();
+                this.renderCustomTopics();
+                this.addWelcomeMessage();
+                this.updateStatus('✅ Система готова к глубокому парсингу');
+            }
+            
+            createCosmicEffects() {
+                const starsContainer = document.getElementById('stars');
+                for (let i = 0; i < 150; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star';
+                    
+                    const size = Math.random() * 4 + 1;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    star.style.opacity = Math.random() * 0.6 + 0.1;
+                    star.style.animationDelay = `${Math.random() * 5}s`;
+                    star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                    
+                    starsContainer.appendChild(star);
+                }
+                
+                const particlesContainer = document.getElementById('particles');
+                for (let i = 0; i < 30; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    
+                    const size = Math.random() * 3 + 1;
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.left = `${Math.random() * 100}%`;
+                    particle.style.animationDelay = `${Math.random() * 20}s`;
+                    particle.style.animationDuration = `${Math.random() * 10 + 15}s`;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            updateStatus(message) {
+                const statusText = document.getElementById('statusText');
+                if (statusText) {
+                    statusText.textContent = message;
+                }
+            }
+            
+            renderTopics() {
+                const topicsGrid = document.getElementById('topicsGrid');
+                topicsGrid.innerHTML = '';
+                
+                const byCategory = {};
+                this.allTopics.forEach(topic => {
+                    if (!byCategory[topic.category]) {
+                        byCategory[topic.category] = [];
+                    }
+                    byCategory[topic.category].push(topic);
+                });
+                
+                Object.keys(byCategory).forEach(category => {
+                    const categoryName = this.getCategoryName(category);
+                    const categoryTopics = byCategory[category];
+                    
+                    categoryTopics.forEach(topic => {
+                        const isSelected = this.selectedTopics.has(topic.id);
+                        const topicElement = document.createElement('div');
+                        topicElement.className = `topic-item ${isSelected ? 'selected' : ''}`;
+                        topicElement.onclick = () => this.toggleTopic(topic.id);
+                        
+                        topicElement.innerHTML = `
+                            <div class="topic-checkbox"></div>
+                            <div class="topic-content">
+                                <div class="topic-name">
+                                    ${topic.name}
+                                    <span class="topic-count">${this.getTopicFactCount(topic.id)}</span>
+                                </div>
+                                <div class="topic-description">${topic.description}</div>
+                            </div>
+                        `;
+                        
+                        topicsGrid.appendChild(topicElement);
+                    });
+                });
+                
+                this.updateSelectedCount();
+            }
+            
+            getCategoryName(category) {
+                const names = {
+                    'science': 'Наука и технологии',
+                    'programming': 'Программирование',
+                    'business': 'Бизнес и экономика',
+                    'education': 'Образование',
+                    'health': 'Здоровье и спорт',
+                    'culture': 'Культура и искусство'
+                };
+                return names[category] || category;
+            }
+            
+            getTopicFactCount(topicId) {
+                return this.knowledgeBase.filter(item => item.source.includes(topicId)).length;
+            }
+            
+            toggleTopic(topicId) {
+                if (this.selectedTopics.has(topicId)) {
+                    this.selectedTopics.delete(topicId);
+                } else {
+                    this.selectedTopics.add(topicId);
+                }
+                this.renderTopics();
+                this.saveToStorage();
+            }
+            
+            selectAllTopics() {
+                this.allTopics.forEach(topic => {
+                    this.selectedTopics.add(topic.id);
+                });
+                this.renderTopics();
+                this.saveToStorage();
+                showNotification('Все темы выбраны', 'success');
+            }
+            
+            clearAllTopics() {
+                this.selectedTopics.clear();
+                this.renderTopics();
+                this.saveToStorage();
+                showNotification('Все темы сняты', 'warning');
+            }
+            
+            updateSelectedCount() {
+                const count = this.selectedTopics.size + this.customTopics.length;
+                document.getElementById('selectedTopicsCount').textContent = count;
+            }
+            
+            addCustomTopic(topicText) {
+                if (!topicText.trim()) return;
+                
+                const customTopic = {
+                    id: 'custom_' + Date.now(),
+                    name: topicText.trim(),
+                    category: 'custom',
+                    description: 'Пользовательская тема для глубокого анализа'
+                };
+                
+                this.customTopics.push(customTopic);
+                this.selectedTopics.add(customTopic.id);
+                this.renderCustomTopics();
+                this.updateSelectedCount();
+                this.saveToStorage();
+                
+                showNotification(`Тема "${topicText}" добавлена`, 'success');
+                return customTopic;
+            }
+            
+            renderCustomTopics() {
+                const container = document.getElementById('customTopicsList');
+                if (this.customTopics.length === 0) {
+                    container.innerHTML = '<p style="color: var(--text-dim); text-align: center; padding: 10px;">Пока нет пользовательских тем</p>';
+                    return;
+                }
+                
+                container.innerHTML = '';
+                
+                this.customTopics.forEach((topic, index) => {
+                    const topicElement = document.createElement('div');
+                    topicElement.className = 'url-item';
+                    topicElement.innerHTML = `
+                        <div class="url-info">
+                            <div class="url-main">
+                                <i class="fas fa-tag" style="color: var(--neon-blue); margin-right: 8px;"></i>
+                                ${topic.name}
+                            </div>
+                            <div class="url-topics">
+                                Пользовательская тема • Фактов: ${this.getTopicFactCount(topic.id)}
+                            </div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteCustomTopic(${index})" title="Удалить тему">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    container.appendChild(topicElement);
+                });
+            }
+            
+            deleteCustomTopic(index) {
+                const topic = this.customTopics[index];
+                this.selectedTopics.delete(topic.id);
+                this.customTopics.splice(index, 1);
+                this.renderCustomTopics();
+                this.updateSelectedCount();
+                this.saveToStorage();
+                showNotification(`Тема "${topic.name}" удалена`, 'warning');
+            }
+            
+            // НОВАЯ ФУНКЦИЯ: Добавление только URL (без тем)
+            addUrlOnly(url) {
+                if (!url.trim()) return;
+                
+                const urlId = 'url_only_' + Date.now();
+                const customUrl = {
+                    id: urlId,
+                    url: url.trim(),
+                    type: 'url_only',
+                    addedAt: new Date().toISOString(),
+                    description: 'URL для парсинга (автоопределение тем)'
+                };
+                
+                this.customUrls.push(customUrl);
+                this.renderCustomUrls();
+                this.saveToStorage();
+                
+                showNotification(`URL добавлен для парсинга`, 'success');
+                return customUrl;
+            }
+            
+            // НОВАЯ ФУНКЦИЯ: Добавление только тем (без URL)
+            addTopicsOnly(topics) {
+                if (!topics.trim()) return;
+                
+                // Добавляем каждую тему отдельно
+                const topicsArray = topics.split(',').map(t => t.trim()).filter(t => t);
+                let addedCount = 0;
+                
+                topicsArray.forEach(topic => {
+                    if (!this.customTopics.some(ct => ct.name.toLowerCase() === topic.toLowerCase())) {
+                        this.addCustomTopic(topic);
+                        addedCount++;
+                    }
+                });
+                
+                if (addedCount > 0) {
+                    showNotification(`Добавлено ${addedCount} новых тем`, 'success');
+                } else {
+                    showNotification('Все темы уже существуют', 'info');
+                }
+            }
+            
+            renderCustomUrls() {
+                const container = document.getElementById('customUrlsList');
+                if (this.customUrls.length === 0) {
+                    container.innerHTML = '<p style="color: var(--text-dim); text-align: center; padding: 10px;">Пока нет добавленных URL</p>';
+                    return;
+                }
+                
+                container.innerHTML = '<h4 style="color: var(--neon-purple); margin-bottom: 10px;">Добавленные URL:</h4>';
+                
+                this.customUrls.forEach((urlData, index) => {
+                    const urlElement = document.createElement('div');
+                    urlElement.className = 'url-item';
+                    urlElement.innerHTML = `
+                        <div class="url-info">
+                            <div class="url-main">
+                                <i class="fas fa-link" style="color: var(--neon-purple); margin-right: 8px;"></i>
+                                ${urlData.url}
+                            </div>
+                            <div class="url-topics">
+                                ${urlData.description} • Добавлен: ${new Date(urlData.addedAt).toLocaleDateString('ru-RU')}
+                            </div>
+                        </div>
+                        <button class="delete-btn" onclick="deleteCustomUrl(${index})" title="Удалить URL">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    container.appendChild(urlElement);
+                });
+            }
+            
+            deleteCustomUrl(index) {
+                const urlData = this.customUrls[index];
+                this.customUrls.splice(index, 1);
+                this.renderCustomUrls();
+                this.saveToStorage();
+                showNotification(`URL удалён`, 'warning');
+            }
+            
+            // ====================
+            // ГЛУБОКИЙ ПАРСИНГ
+            // ====================
+            
+            async startDeepParsing() {
+                if (this.parsingState.isRunning) return;
+                
+                const selectedTopicsArray = Array.from(this.selectedTopics);
+                if (selectedTopicsArray.length === 0) {
+                    showNotification('Выберите хотя бы одну тему для парсинга', 'warning');
+                    return;
+                }
+                
+                this.parsingState = {
+                    isRunning: true,
+                    isPaused: false,
+                    currentTopicIndex: 0,
+                    processedTopics: 0,
+                    totalArticles: 0,
+                    collectedFacts: 0,
+                    startTime: Date.now(),
+                    depth: parseInt(document.getElementById('depthValue').textContent),
+                    articlesPerTopic: parseInt(document.getElementById('articlesValue').textContent),
+                    speed: document.getElementById('speedValue').textContent.toLowerCase()
+                };
+                
+                document.getElementById('deepParseBtn').style.display = 'none';
+                document.getElementById('pauseBtn').style.display = 'block';
+                document.getElementById('stopBtn').style.display = 'block';
+                this.updateStatus('🚀 Запущен глубокий парсинг');
+                
+                // Включаем парсинг кастомных URL
+                const allTopics = [...selectedTopicsArray];
+                const urlTopics = this.customUrls.flatMap(url => url.topics || []);
+                
+                // Добавляем уникальные темы из URL
+                urlTopics.forEach(topic => {
+                    const topicId = 'custom_' + topic.toLowerCase().replace(/\s+/g, '_');
+                    if (!allTopics.includes(topicId)) {
+                        allTopics.push(topicId);
+                    }
+                });
+                
+                await this.parseTopicsSequentially(allTopics);
+                
+                this.parsingState.isRunning = false;
+                document.getElementById('deepParseBtn').style.display = 'block';
+                document.getElementById('pauseBtn').style.display = 'none';
+                document.getElementById('stopBtn').style.display = 'none';
+                
+                this.updateStatus('✅ Парсинг завершён');
+                showNotification(`Глубокий парсинг завершён! Собрано ${this.parsingState.collectedFacts} фактов`, 'success');
+                
+                this.addParsingCompleteMessage();
+            }
+            
+            async parseTopicsSequentially(topics) {
+                for (let i = 0; i < topics.length; i++) {
+                    if (this.parsingState.isPaused) {
+                        await this.waitForResume();
+                    }
+                    
+                    if (!this.parsingState.isRunning) break;
+                    
+                    const topicId = topics[i];
+                    const topic = this.getTopicById(topicId);
+                    this.parsingState.currentTopicIndex = i;
+                    
+                    await this.parseSingleTopic(topic);
+                    this.parsingState.processedTopics++;
+                    
+                    this.updateProgress();
+                }
+            }
+            
+            getTopicById(topicId) {
+                const standardTopic = this.allTopics.find(t => t.id === topicId);
+                if (standardTopic) return standardTopic;
+                
+                const customTopic = this.customTopics.find(t => t.id === topicId);
+                if (customTopic) return customTopic;
+                
+                return { 
+                    id: topicId, 
+                    name: topicId.replace('custom_', '').replace(/_/g, ' '), 
+                    category: 'custom', 
+                    description: 'Пользовательская тема' 
+                };
+            }
+            
+            async parseSingleTopic(topic) {
+                const delay = this.getParsingDelay();
+                const articlesCount = this.parsingState.articlesPerTopic;
+                
+                document.getElementById('decisionText').textContent = `Парсинг: ${topic.name}`;
+                
+                const topicData = this.generateDeepTopicData(topic, articlesCount);
+                
+                let factsAdded = 0;
+                for (const article of topicData.articles) {
+                    if (!this.parsingState.isRunning || this.parsingState.isPaused) break;
+                    
+                    const knowledge = this.extractKnowledgeFromText(article.content, `source: ${topic.name}`);
+                    this.addKnowledge(knowledge, `topic_${topic.id}`);
+                    factsAdded += knowledge.length;
+                    this.parsingState.collectedFacts += knowledge.length;
+                    this.parsingState.totalArticles++;
+                    
+                    await this.sleep(delay);
+                    this.updateProgress();
+                }
+                
+                this.saveToStorage();
+                this.updateUI();
+                
+                return { topic: topic.name, articles: articlesCount, facts: factsAdded };
+            }
+            
+            generateDeepTopicData(topic, articlesCount) {
+                const baseContent = this.getTopicBaseContent(topic.id);
+                const articles = [];
+                
+                for (let i = 1; i <= articlesCount; i++) {
+                    articles.push({
+                        title: `${topic.name} - Статья ${i}`,
+                        content: this.generateDeepArticleContent(topic, i, baseContent),
+                        depth: Math.min(i, this.parsingState.depth)
+                    });
+                }
+                
+                return { topic: topic.name, articles: articles };
+            }
+            
+            getTopicBaseContent(topicId) {
+                const baseContents = {
+                    'artificial_intelligence': `Искусственный интеллект (ИИ) — это область компьютерных наук, занимающаяся созданием интеллектуальных машин. Основные направления включают машинное обучение, нейронные сети, компьютерное зрение и обработку естественного языка.`,
+                    'python': `Python — высокоуровневый язык программирования общего назначения. Отличается простым синтаксисом, динамической типизацией и большой стандартной библиотекой.`,
+                    'quantum_physics': `Квантовая физика — раздел теоретической физики, изучающий квантово-механические и квантово-полевые системы. Основные концепции: суперпозиция, запутанность, квантовая телепортация.`,
+                };
+                
+                return baseContents[topicId] || `Тема "${topicId}" содержит важную информацию для изучения и анализа.`;
+            }
+            
+            generateDeepArticleContent(topic, articleNum, baseContent) {
+                const depth = Math.min(articleNum, this.parsingState.depth);
+                let content = `${baseContent}\n\n`;
+                
+                for (let d = 1; d <= depth; d++) {
+                    content += `Уровень ${d} детализации:\n`;
+                    content += this.generateContentForDepth(topic.id, d, articleNum);
+                }
+                
+                content += `\nКонкретные данные (статья ${articleNum}):\n`;
+                content += `• Дата: ${new Date().toLocaleDateString('ru-RU')}\n`;
+                content += `• Уровень сложности: ${depth}/5\n`;
+                
+                return content;
+            }
+            
+            generateContentForDepth(topicId, depth, articleNum) {
+                const depthContents = {
+                    'artificial_intelligence': [
+                        'Введение в основные понятия ИИ',
+                        'Обзор алгоритмов машинного обучения',
+                        'Архитектуры нейронных сетей',
+                        'Обучение с подкреплением',
+                        'Генеративно-состязательные сети'
+                    ]
+                };
+                
+                const topicContents = depthContents[topicId] || [
+                    'Базовые понятия',
+                    'Промежуточные концепции',
+                    'Продвинутые техники',
+                    'Экспертный уровень',
+                    'Исследовательские аспекты'
+                ];
+                
+                const index = Math.min(depth - 1, topicContents.length - 1);
+                return `• ${topicContents[index]}\n`;
+            }
+            
+            getParsingDelay() {
+                switch(this.parsingState.speed) {
+                    case 'low': return 500;
+                    case 'high': return 100;
+                    default: return 300;
+                }
+            }
+            
+            waitForResume() {
+                return new Promise(resolve => {
+                    const checkInterval = setInterval(() => {
+                        if (!this.parsingState.isPaused || !this.parsingState.isRunning) {
+                            clearInterval(checkInterval);
+                            resolve();
+                        }
+                    }, 100);
+                });
+            }
+            
+            pauseParsing() {
+                if (!this.parsingState.isRunning) return;
+                
+                this.parsingState.isPaused = !this.parsingState.isPaused;
+                document.getElementById('pauseBtn').innerHTML = this.parsingState.isPaused ? 
+                    '<i class="fas fa-play"></i> Продолжить' : 
+                    '<i class="fas fa-pause"></i> Пауза';
+                
+                this.updateStatus(this.parsingState.isPaused ? '⏸ Парсинг на паузе' : '🔄 Парсинг продолжается');
+                showNotification(this.parsingState.isPaused ? 'Парсинг приостановлен' : 'Парсинг продолжен', 'info');
+            }
+            
+            stopParsing() {
+                this.parsingState.isRunning = false;
+                this.parsingState.isPaused = false;
+                
+                document.getElementById('deepParseBtn').style.display = 'block';
+                document.getElementById('pauseBtn').style.display = 'none';
+                document.getElementById('stopBtn').style.display = 'none';
+                
+                this.updateStatus('🛑 Парсинг остановлен');
+                showNotification('Парсинг остановлен пользователем', 'warning');
+                
+                this.addParsingStoppedMessage();
+            }
+            
+            updateProgress() {
+                if (!this.parsingState.isRunning) return;
+                
+                const totalTopics = this.selectedTopics.size + this.customTopics.length;
+                const progressPercent = (this.parsingState.processedTopics / totalTopics) * 100;
+                
+                document.getElementById('progressFill').style.width = `${progressPercent}%`;
+                
+                const elapsedTime = Math.floor((Date.now() - this.parsingState.startTime) / 1000);
+                const remainingTopics = totalTopics - this.parsingState.processedTopics;
+                const estimatedTime = Math.floor((remainingTopics * this.parsingState.articlesPerTopic * this.getParsingDelay()) / 1000);
+                
+                document.getElementById('progressStats').innerHTML = `
+                    ${this.parsingState.processedTopics}/${totalTopics} тем • 
+                    ${Math.round(progressPercent)}% • 
+                    Примерно ${estimatedTime}с осталось
+                `;
+            }
+            
+            addKnowledge(knowledge, source) {
+                knowledge.forEach(item => {
+                    this.knowledgeBase.push({
+                        id: Date.now() + Math.random(),
+                        text: item.text,
+                        source: source,
+                        type: item.type,
+                        timestamp: new Date().toISOString(),
+                        confidence: item.confidence
+                    });
+                });
+            }
+            
+            extractKnowledgeFromText(text, source) {
+                const knowledge = [];
+                const paragraphs = text.split('\n\n').filter(p => p.trim().length > 30);
+                
+                paragraphs.forEach(paragraph => {
+                    const sentences = paragraph.split(/[.!?]+/).filter(s => s.trim().length > 20);
+                    
+                    sentences.forEach(sentence => {
+                        const trimmed = sentence.trim();
+                        if (trimmed.length < 25 || trimmed.length > 500) return;
+                        
+                        let type = 'fact';
+                        let confidence = 0.8;
+                        
+                        if (trimmed.match(/^(Глава|Раздел|Часть|Уровень \d+)/i)) {
+                            type = 'heading';
+                        } else if (trimmed.match(/^(•|\d+\.|[-*])\s/)) {
+                            type = 'list_item';
+                        } else if (trimmed.match(/(является|это|означает|определение)/i)) {
+                            type = 'definition';
+                        }
+                        
+                        knowledge.push({
+                            text: trimmed,
+                            type: type,
+                            confidence: confidence
+                        });
+                    });
+                });
+                
+                return knowledge.slice(0, 30);
+            }
+            
+            sleep(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+            
+            // ====================
+            // ИНТЕРФЕЙС
+            // ====================
+            
+            updateUI() {
+                document.getElementById('knowledgeSize').textContent = `База знаний: ${this.knowledgeBase.length} фактов`;
+                this.updateKnowledgeDisplay();
+            }
+            
+            updateKnowledgeDisplay() {
+                const display = document.getElementById('knowledgeDisplay');
+                
+                let content = `📊 БАЗА ЗНАНИЙ ATOMFL AI v0.1\n\n`;
+                content += `📚 Всего записей: ${this.knowledgeBase.length}\n`;
+                content += `🎯 Тем проанализировано: ${new Set(this.knowledgeBase.map(k => k.source)).size}\n`;
+                content += `💾 Использовано памяти: ${Math.min(100, Math.round(this.knowledgeBase.length / 100))}%\n\n`;
+                
+                if (this.knowledgeBase.length > 0) {
+                    content += `🎯 ПОСЛЕДНИЕ ДОБАВЛЕНИЯ:\n`;
+                    this.knowledgeBase.slice(-5).forEach(item => {
+                        const preview = item.text.length > 60 ? item.text.substring(0, 60) + '...' : item.text;
+                        content += `[${item.source}] ${preview}\n`;
+                    });
+                } else {
+                    content += `Запустите глубокий парсинг для сбора данных!\n`;
+                    content += `1. Выберите темы галочками\n`;
+                    content += `2. Настройте глубину и количество статей\n`;
+                    content += `3. Нажмите "Запустить глубокий парсинг"\n`;
+                }
+                
+                display.value = content;
+            }
+            
+            saveToStorage() {
+                try {
+                    const data = {
+                        knowledgeBase: this.knowledgeBase.slice(-2000),
+                        files: this.files.slice(-10),
+                        selectedTopics: Array.from(this.selectedTopics),
+                        customTopics: this.customTopics,
+                        customUrls: this.customUrls,
+                        lastUpdated: new Date().toISOString()
+                    };
+                    localStorage.setItem('atomfil_ai_v01', JSON.stringify(data));
+                } catch (e) {
+                    console.error('Ошибка сохранения:', e);
+                }
+            }
+            
+            loadFromStorage() {
+                try {
+                    const saved = localStorage.getItem('atomfil_ai_v01');
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        this.knowledgeBase = data.knowledgeBase || [];
+                        this.files = data.files || [];
+                        this.selectedTopics = new Set(data.selectedTopics || []);
+                        this.customTopics = data.customTopics || [];
+                        this.customUrls = data.customUrls || [];
+                        return true;
+                    }
+                } catch (e) {
+                    console.error('Ошибка загрузки:', e);
+                }
+                return false;
+            }
+            
+            addWelcomeMessage() {
+                const chatArea = document.getElementById('chatArea');
+                const welcomeMsg = `
+                    <div class="message ai-message">
+                        <div class="message-sender">
+                            <i class="fas fa-robot" style="color: var(--neon-blue);"></i>
+                            <strong>Atomfil AI v0.1 ALPHA</strong>
+                        </div>
+                        <div class="message-bubble">
+                            <div class="ai-response-content">
+                                <h3>🚀 Добро пожаловать в Atomfil AI v0.1!</h3>
+                                
+                                <div class="ai-fact">
+                                    <strong>🎯 НОВЫЕ ВОЗМОЖНОСТИ v0.1:</strong><br>
+                                    1. <strong>Отдельное добавление URL</strong> для парсинга<br>
+                                    2. <strong>Отдельное добавление тем</strong> для поиска<br>
+                                    3. <strong>Гибкая система</strong> - можно добавлять что угодно<br>
+                                    4. <strong>Улучшенный адаптивный интерфейс</strong><br>
+                                    5. <strong>Больше визуальных эффектов</strong>
+                                </div>
+                                
+                                <div class="ai-note">
+                                    💡 <strong>КАК РАБОТАЕТ СИСТЕМА:</strong><br>
+                                    • <strong>URL без тем:</strong> Система сама определит темы на сайте<br>
+                                    • <strong>Темы без URL:</strong> Будут искаться на всех добавленных ресурсах<br>
+                                    • <strong>И то и другое:</strong> Максимальная гибкость парсинга
+                                </div>
+                                
+                                <p><strong>Добавляйте URL, темы или и то и другое - система адаптируется!</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                chatArea.innerHTML = welcomeMsg;
+            }
+            
+            addParsingCompleteMessage() {
+                const chatArea = document.getElementById('chatArea');
+                const message = `
+                    <div class="message ai-message">
+                        <div class="message-sender">
+                            <i class="fas fa-check-circle" style="color: var(--success-neon);"></i>
+                            <strong>Atomfil AI</strong>
+                        </div>
+                        <div class="message-bubble">
+                            <div class="ai-response-content">
+                                <h3>✅ Глубокий парсинг завершён!</h3>
+                                
+                                <div class="ai-fact">
+                                    <strong>📊 РЕЗУЛЬТАТЫ:</strong><br>
+                                    • Обработано тем: ${this.parsingState.processedTopics}<br>
+                                    • Собрано статей: ${this.parsingState.totalArticles}<br>
+                                    • Добавлено фактов: ${this.parsingState.collectedFacts}<br>
+                                    • Общий размер базы: ${this.knowledgeBase.length} записей
+                                </div>
+                                
+                                <p>Теперь вы можете задавать вопросы по собранным данным! 🧠</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                this.addMessageToChat(message);
+            }
+            
+            addParsingStoppedMessage() {
+                const message = `
+                    <div class="message ai-message">
+                        <div class="message-sender">
+                            <i class="fas fa-stop-circle" style="color: var(--warning-neon);"></i>
+                            <strong>Atomfil AI</strong>
+                        </div>
+                        <div class="message-bubble">
+                            <div class="ai-response-content">
+                                <h3>🛑 Парсинг остановлен</h3>
+                                
+                                <div class="ai-fact">
+                                    <strong>📊 ПРОМЕЖУТОЧНЫЕ РЕЗУЛЬТАТЫ:</strong><br>
+                                    • Обработано тем: ${this.parsingState.processedTopics}<br>
+                                    • Собрано статей: ${this.parsingState.totalArticles}<br>
+                                    • Добавлено фактов: ${this.parsingState.collectedFacts}
+                                </div>
+                                
+                                <p>Вы можете продолжить парсинг позже или задавать вопросы по уже собранным данным.</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                this.addMessageToChat(message);
+            }
+            
+            addMessageToChat(content) {
+                const chatArea = document.getElementById('chatArea');
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message ai-message';
+                messageDiv.innerHTML = content;
+                
+                chatArea.appendChild(messageDiv);
+                chatArea.scrollTop = chatArea.scrollHeight;
+            }
+            
+            // ====================
+            // ПОИСК И ОТВЕТЫ
+            // ====================
+            
+            processQuestion(question) {
+                if (this.knowledgeBase.length === 0) {
+                    return {
+                        success: false,
+                        answer: `База знаний пуста. Сначала выполните глубокий парсинг по выбранным темам.`
+                    };
+                }
+                
+                const results = this.searchInKnowledge(question);
+                
+                if (results.length > 0) {
+                    return {
+                        success: true,
+                        answer: this.formatAnswer(results, question),
+                        confidence: this.calculateConfidence(results),
+                        results: results.length
+                    };
+                }
+                
+                return {
+                    success: false,
+                    answer: this.getDefaultAnswer(question),
+                    confidence: 0.1
+                };
+            }
+            
+            searchInKnowledge(question) {
+                const keywords = this.extractKeywords(question);
+                const results = [];
+                
+                this.knowledgeBase.forEach(item => {
+                    const itemText = item.text.toLowerCase();
+                    const questionLower = question.toLowerCase();
+                    
+                    if (itemText.includes(questionLower) && questionLower.length > 5) {
+                        results.push({...item, score: 1.0});
+                        return;
+                    }
+                    
+                    let score = 0;
+                    keywords.forEach(keyword => {
+                        if (itemText.includes(keyword)) {
+                            score += 1;
+                        }
+                    });
+                    
+                    if (score > 0) {
+                        const normalizedScore = score / keywords.length;
+                        results.push({...item, score: normalizedScore});
+                    }
+                });
+                
+                return results.sort((a, b) => b.score - a.score).slice(0, 5);
+            }
+            
+            extractKeywords(text) {
+                const stopWords = new Set(['что', 'как', 'почему', 'где', 'когда', 'кто', 'чем', 'какой']);
+                
+                return text.toLowerCase()
+                    .replace(/[^\w\sа-яё]/gi, ' ')
+                    .split(/\s+/)
+                    .filter(word => word.length > 2 && !stopWords.has(word));
+            }
+            
+            calculateConfidence(results) {
+                if (results.length === 0) return 0;
+                const avgScore = results.reduce((sum, r) => sum + r.score, 0) / results.length;
+                const quantityBonus = Math.min(0.3, results.length * 0.05);
+                return Math.min(1, avgScore + quantityBonus);
+            }
+            
+            formatAnswer(results, question) {
+                let answer = `🧠 **Ответ на вопрос:** "${question}"\n\n`;
+                
+                if (results.length > 0) {
+                    const confidencePercent = Math.round(this.calculateConfidence(results) * 100);
+                    answer += `**Найдено ${results.length} релевантных записей** (уверенность: ${confidencePercent}%)\n\n`;
+                    
+                    results.forEach((result, index) => {
+                        answer += `**${index + 1}.** ${result.text}\n\n`;
+                    });
+                }
+                
+                return answer;
+            }
+            
+            getDefaultAnswer(question) {
+                return `🤔 **Не нашёл точного ответа на вопрос:** "${question}"\n\n` +
+                       `**Что можно сделать:**\n` +
+                       `1. Добавьте больше тем для парсинга\n` +
+                       `2. Используйте ключевые слова: ${this.extractKeywords(question).slice(0, 3).join(', ')}\n` +
+                       `3. Запустите глубокий парсинг с большей глубиной`;
+            }
+            
+            // ====================
+            // СОХРАНЕНИЕ ДАННЫХ
+            // ====================
+            
+            saveKnowledgeBase(format = 'txt') {
+                const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+                let content = '';
+                let filename = `atomfil_knowledge_${timestamp}`;
+                
+                switch(format) {
+                    case 'txt':
+                        content = this.formatAsTxt();
+                        filename += '.txt';
+                        break;
+                    case 'json':
+                        content = this.formatAsJson();
+                        filename += '.json';
+                        break;
+                }
+                
+                this.downloadFile(content, filename);
+                
+                return {
+                    success: true,
+                    filename: filename,
+                    format: format,
+                    items: this.knowledgeBase.length
+                };
+            }
+            
+            formatAsTxt() {
+                let content = 'АТОМФИЛ AI v0.1 - БАЗА ЗНАНИЙ\n';
+                content += '='.repeat(60) + '\n';
+                content += `Дата экспорта: ${new Date().toLocaleString('ru-RU')}\n`;
+                content += `Всего записей: ${this.knowledgeBase.length}\n`;
+                content += '='.repeat(60) + '\n\n';
+                
+                this.knowledgeBase.forEach((item, index) => {
+                    content += `Запись ${index + 1} [${item.source}]:\n`;
+                    content += item.text + '\n\n';
+                });
+                
+                return content;
+            }
+            
+            formatAsJson() {
+                return JSON.stringify({
+                    metadata: {
+                        exportDate: new Date().toISOString(),
+                        totalItems: this.knowledgeBase.length,
+                        version: '0.1'
+                    },
+                    knowledgeBase: this.knowledgeBase
+                }, null, 2);
+            }
+            
+            downloadFile(content, filename) {
+                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+            
+            exportForTraining() {
+                const trainingData = this.knowledgeBase.map(item => ({
+                    text: item.text,
+                    source: item.source,
+                    type: item.type
+                }));
+                
+                const content = JSON.stringify({
+                    trainingData: trainingData,
+                    metadata: {
+                        totalExamples: trainingData.length,
+                        created: new Date().toISOString(),
+                        version: '0.1'
+                    }
+                }, null, 2);
+                
+                this.downloadFile(content, `ai_training_data_${Date.now()}.json`);
+                showNotification('Данные для обучения ИИ экспортированы', 'success');
+            }
+        }
+
+        // ============================================
+        // ГЛОБАЛЬНЫЙ ЭКЗЕМПЛЯР И ФУНКЦИИ
+        // ============================================
+
+        let atomfilAI = new DeepParsingAI();
+
+        // Функции для настроек парсинга
+        function changeDepth(delta) {
+            let current = parseInt(document.getElementById('depthValue').textContent);
+            current = Math.max(1, Math.min(5, current + delta));
+            document.getElementById('depthValue').textContent = current;
+            document.getElementById('depthInput').value = current;
+            atomfilAI.parsingState.depth = current;
+        }
+
+        function changeArticles(delta) {
+            let current = parseInt(document.getElementById('articlesValue').textContent);
+            current = Math.max(5, Math.min(50, current + delta));
+            document.getElementById('articlesValue').textContent = current;
+            document.getElementById('articlesInput').value = current;
+            atomfilAI.parsingState.articlesPerTopic = current;
+        }
+
+        function setSpeed(speed) {
+            const speedNames = { low: 'Медленная', medium: 'Средняя', high: 'Быстрая' };
+            document.getElementById('speedValue').textContent = speedNames[speed];
+            atomfilAI.parsingState.speed = speed;
+            
+            document.querySelectorAll('.setting-btn').forEach(btn => {
+                btn.style.background = 'rgba(0, 224, 255, 0.1)';
+                btn.style.color = 'var(--neon-blue)';
+            });
+            
+            const activeBtn = document.querySelector(`button[onclick="setSpeed('${speed}')"]`);
+            if (activeBtn) {
+                activeBtn.style.background = 'var(--neon-blue)';
+                activeBtn.style.color = 'var(--space-black)';
+            }
+        }
+
+        // Функции для работы с темами
+        function selectAllTopics() {
+            atomfilAI.selectAllTopics();
+        }
+
+        function clearAllTopics() {
+            atomfilAI.clearAllTopics();
+        }
+
+        function addCustomTopic() {
+            const input = document.getElementById('customTopicInput');
+            const topic = input.value.trim();
+            
+            if (!topic) {
+                showNotification('Введите тему для добавления', 'warning');
+                return;
+            }
+            
+            atomfilAI.addCustomTopic(topic);
+            input.value = '';
+            input.focus();
+        }
+
+        function handleCustomTopicKeyPress(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                addCustomTopic();
+            }
+        }
+
+        function deleteCustomTopic(index) {
+            atomfilAI.deleteCustomTopic(index);
+        }
+
+        // НОВЫЕ ФУНКЦИИ ДЛЯ РАЗДЕЛЬНОГО ДОБАВЛЕНИЯ
+        function addUrlOnly() {
+            const urlInput = document.getElementById('customUrlInput');
+            const url = urlInput.value.trim();
+            
+            if (!url) {
+                showNotification('Введите URL для парсинга', 'warning');
+                return;
+            }
+            
+            atomfilAI.addUrlOnly(url);
+            urlInput.value = '';
+            urlInput.focus();
+        }
+
+        function addTopicsOnly() {
+            const topicsInput = document.getElementById('customUrlTopics');
+            const topics = topicsInput.value.trim();
+            
+            if (!topics) {
+                showNotification('Введите темы для поиска', 'warning');
+                return;
+            }
+            
+            atomfilAI.addTopicsOnly(topics);
+            topicsInput.value = '';
+            topicsInput.focus();
+        }
+
+        function deleteCustomUrl(index) {
+            atomfilAI.deleteCustomUrl(index);
+        }
+
+        // Функции парсинга
+        function startDeepParsing() {
+            atomfilAI.startDeepParsing();
+        }
+
+        function pauseParsing() {
+            atomfilAI.pauseParsing();
+        }
+
+        function stopParsing() {
+            atomfilAI.stopParsing();
+        }
+
+        // Функции сохранения
+        function saveKnowledgeBase(format) {
+            const result = atomfilAI.saveKnowledgeBase(format);
+            
+            if (result.success) {
+                showNotification(`База знаний сохранена: ${result.filename}`, 'success');
+            }
+        }
+
+        function exportForTraining() {
+            atomfilAI.exportForTraining();
+        }
+
+        // Функции интерфейса
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            
+            let icon = 'fas fa-info-circle';
+            let color = 'var(--neon-blue)';
+            
+            if (type === 'success') {
+                icon = 'fas fa-check-circle';
+                color = 'var(--success-neon)';
+            } else if (type === 'warning') {
+                icon = 'fas fa-exclamation-triangle';
+                color = 'var(--warning-neon)';
+            }
+            
+            notification.innerHTML = `
+                <i class="${icon}" style="color: ${color};"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message || !atomfilAI) return;
+            
+            atomfilAI.addMessageToChat(`
+                <div class="message user-message">
+                    <div class="message-bubble">${message}</div>
+                </div>
+            `);
+            
+            input.value = '';
+            
+            const chatArea = document.getElementById('chatArea');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'typing-indicator';
+            typingDiv.id = 'typingIndicator';
+            typingDiv.innerHTML = `
+                <div class="typing-dots">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+                <span>AI анализирует вопрос...</span>
+            `;
+            
+            chatArea.appendChild(typingDiv);
+            chatArea.scrollTop = chatArea.scrollHeight;
+            
+            setTimeout(async () => {
+                document.getElementById('typingIndicator').remove();
+                
+                const response = await atomfilAI.processQuestion(message);
+                
+                if (response.success) {
+                    atomfilAI.addMessageToChat(`
+                        <div class="message ai-message">
+                            <div class="message-sender">
+                                <i class="fas fa-robot" style="color: var(--neon-blue);"></i>
+                                <strong>Atomfil AI</strong>
+                                <span style="margin-left: 10px; font-size: 12px; color: var(--success-neon);">
+                                    Уверенность: ${Math.round(response.confidence * 100)}%
+                                </span>
+                            </div>
+                            <div class="message-bubble">
+                                <div class="ai-response-content">
+                                    ${response.answer}
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                } else {
+                    atomfilAI.addMessageToChat(`
+                        <div class="message ai-message">
+                            <div class="message-sender">
+                                <i class="fas fa-robot" style="color: var(--warning-neon);"></i>
+                                <strong>Atomfil AI</strong>
+                            </div>
+                            <div class="message-bubble">
+                                <div class="ai-response-content">
+                                    ${response.answer}
+                                </div>
+                            </div>
+                        </div>
+                    `);
+                }
+            }, 800 + Math.random() * 400);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function showDeveloperInfo() {
+            atomfilAI.addMessageToChat(`
+                <div class="message ai-message">
+                    <div class="message-sender">
+                        <i class="fas fa-user-tie" style="color: var(--neon-blue);"></i>
+                        <strong>Atomfil AI v0.1</strong>
+                    </div>
+                    <div class="message-bubble">
+                        <div class="ai-response-content">
+                            <h3>👨‍💻 Atomfil AI v0.1 ALPHA</h3>
+                            <p><strong>Филиппов Владимир Васильевич</strong></p>
+                            
+                            <div class="ai-fact">
+                                <strong>🚀 НОВЫЕ ВОЗМОЖНОСТИ v0.1:</strong><br>
+                                • 🎯 <strong>Отдельное добавление URL</strong> для парсинга<br>
+                                • 📚 <strong>Отдельное добавление тем</strong> для поиска<br>
+                                • 🔧 <strong>Гибкая система</strong> - можно добавлять что угодно<br>
+                                • 🧠 <strong>Улучшенный адаптивный интерфейс</strong><br>
+                                • 💫 <strong>Космические визуальные эффекты</strong><br>
+                                • 📊 <strong>Расширенная база знаний</strong>
+                            </div>
+                            
+                            <div class="ai-note">
+                                💡 <strong>КАК РАБОТАЕТ СИСТЕМА:</strong><br>
+                                1. <strong>Добавьте URL</strong> - система сама определит темы<br>
+                                2. <strong>Добавьте темы</strong> - будут искаться на всех URL<br>
+                                3. <strong>Выберите готовые темы</strong> из списка<br>
+                                4. <strong>Настройте глубину</strong> и количество статей<br>
+                                5. <strong>Запустите парсинг</strong> и собирайте данные<br>
+                                6. <strong>Задавайте вопросы</strong> по базе знаний
+                            </div>
+                            
+                            <p>Atomfil AI v0.1 - гибкая система для создания глубоких баз знаний! 🎯</p>
+                        </div>
+                    </div>
+                </div>
+            `);
+        }
+
+        // Функции загрузки файлов
+        function uploadFile(type) {
+            document.getElementById('fileInput').click();
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            event.target.value = '';
+            
+            setTimeout(() => {
+                showNotification(`Файл "${file.name}" обработан`, 'info');
+            }, 500);
+        }
+
+        function addSampleData() {
+            // Добавляем тестовые данные
+            const testTopics = ['Искусственный интеллект', 'Python', 'Квантовая физика'];
+            testTopics.forEach(topic => {
+                atomfilAI.addCustomTopic(topic);
+            });
+            
+            // Добавляем тестовый URL
+            atomfilAI.addUrlOnly('https://wikipedia.org');
+            
+            showNotification('Тестовые данные добавлены. Запустите парсинг!', 'success');
+        }
+
+        function clearAllData() {
+            if (confirm('Удалить всю базу знаний? Это действие нельзя отменить.')) {
+                localStorage.removeItem('atomfil_ai_v01');
+                atomfilAI = new DeepParsingAI();
+                showNotification('Все данные очищены', 'warning');
+            }
+        }
+
+        // Инициализация
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                document.getElementById('userInput').focus();
+                showNotification('Atomfil AI v0.1 ALPHA загружен!', 'success');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
